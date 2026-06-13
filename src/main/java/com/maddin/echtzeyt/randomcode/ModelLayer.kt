@@ -5,9 +5,11 @@ import android.graphics.drawable.Drawable
 import android.opengl.GLUtils
 import androidx.core.graphics.drawable.toBitmap
 import com.maddin.echtzeyt.randomcode.Base3DModel.RenderData
+import com.maddin.echtzeyt.randomcode.ImageModel.Companion
 import org.oscim.backend.GL
 import org.oscim.backend.GLAdapter
 import org.oscim.backend.GLAdapter.gl
+import org.oscim.backend.canvas.Color
 import org.oscim.core.GeoPoint
 import org.oscim.core.MercatorProjection
 import org.oscim.core.Tile
@@ -931,12 +933,10 @@ class ImageModel(private val bitmap: Bitmap) : Model {
     private val locUnifMvp by lazy { gl.getUniformLocation(program, "u_mvp") }
     private val locUnifAlpha by lazy { gl.getUniformLocation(program, "u_alpha") }
     private val locUnifTexture by lazy { gl.getUniformLocation(program, "u_texture") }
-    private var sPixelPerMeter = 0.0
     private var sTileScale = 0.0
     private var sWasDepthMaskEnabled = false
 
     override fun prepare(viewport: GLViewport) {
-        sPixelPerMeter = 1 / MercatorProjection.groundResolution(viewport.pos)
         sTileScale = Tile.SIZE * viewport.pos.scale
     }
 
@@ -1090,5 +1090,88 @@ class ImageModel(private val bitmap: Bitmap) : Model {
                     gl_FragColor = color * u_alpha;
                 }
             """.trimIndent()
+    }
+}
+
+// points: List of GeoPoints which describe the path
+// width: Width of the drawn path in TODO units (PIXELS!!)
+// color: Color of the line as determined through org.oscim.backend.canvas.Color
+// radius: Size of corner radii in TODO units (PIXELS!!)
+// maxRadiusDisplacement: maximum length the radius can start at before the actual corner, relative to the radius
+//                        i.e. when there is a steep angle between to path segments, the radius center would be far away from the actual corner
+//                        this value determines the maximum distance between the corner/geopoint and the corner-radius-center
+// widthOutline: Additional size of the outline on each side in TODO units (PIXELS!!), the final line width will be (width + 2 * widthOutline)
+// colorOutline: Color of the outline as determined by org.oscim.backend.canvas.Color
+// stippleSize: Length of stipples, relative to the line width (only width, not outline)
+// stippleGap: Length of stipple gaps, relative to stippleSize
+class PathModel(val points: Collection<GeoPoint>, val width: Double, val color: Int, val radius: Double, val maxRadiusDisplacement: Double=2.0, val widthOutline: Double=Double.NaN, val colorOutline: Int=0, val stippleSize: Double=Double.NaN, val stippleGap: Double=Double.NaN) : Model {
+    override var isReady = false
+
+    private val tempBuffer by lazy { IntBuffer.allocate(1) }
+    private val coordsBuffer by lazy { tempBuffer.also { gl.genBuffers(1, it) }[0] }
+
+    private val coordsPath = points.flatMap { listOf(it.latitude.toFloat(), it.longitude.toFloat()) }.toFloatArray()
+
+    private val programLine by lazy { ModelUtils.makeProgram(SHADER_VERTEX, SHADER_FRAGMENT) }
+    private val locUnifCoords by lazy { gl.getUniformLocation(programLine, "u_coords") }
+    private var sTileScale = 0.0
+    private var sWasDepthMaskEnabled = false
+
+    override fun prepare(viewport: GLViewport) {
+
+    }
+
+    override fun update(viewport: GLViewport, instance: BaseInstanceData) {
+        TODO("Not yet implemented")
+    }
+
+    override fun setup() {
+        TODO("Not yet implemented")
+    }
+
+    override fun setupIncremental() {
+        TODO("Not yet implemented")
+    }
+
+    override fun begin(viewport: GLViewport) {
+        TODO("Not yet implemented")
+    }
+
+    override fun render(viewport: GLViewport, instance: BaseInstanceData) {
+        TODO("Not yet implemented")
+    }
+
+    override fun finish(viewport: GLViewport) {
+        TODO("Not yet implemented")
+    }
+
+    override fun checkPointerEvent(x: Double, y: Double, instance: BaseInstanceData) = false
+
+    companion object {
+        val SHADER_VERTEX = """
+            uniform sampler2D u_points;
+            
+            void main() {
+            
+            }
+        """.trimIndent()
+        val SHADER_FRAGMENT = """
+            uniform sampler2D u_points;
+            
+            void main() {
+              vec2 currentPoint = vec2(TODO);
+              
+              vec2 nearestPoint = vec2(TODO);
+              
+              float d = dist(currentPoint, nearestPoint);
+              if (d < width/2) {
+                gl_FragColor = vec4(color, 1.0);
+              } else if (d < width/2 + widthOutline) {
+                gl_FragColor = vec4(colorOutline, 1.0);
+              } else {
+                discard;
+              }
+            }
+        """.trimIndent()
     }
 }
