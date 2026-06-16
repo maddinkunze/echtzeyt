@@ -209,14 +209,14 @@ open class MapActivity : EchtzeytForegroundActivity(), LocationListener, UpdateL
     // Everything related to displaying the paths when viewing a connection/trip
     protected val willPathsBeVisible by lazy { MapContractShowTrip.appliesToIntent(intent) }
     protected val connectionLayer by lazy { GroupLayer(map) }
-    protected val connectionPaths by lazy { MapContractShowTrip.parseIntent(intent)?.connections?.mapNotNull {
+    /*protected val connectionPaths by lazy { MapContractShowTrip.parseIntent(intent)?.connections?.mapNotNull {
         val path = it.estimatedPath
         if (path.isEmpty()) { return@mapNotNull null }
         val lineStyle = ECHTZEYT_CONFIGURATION.motTypeResolver.getLineStyle(it.modeOfTransport?.motType)
         val layer = PathLayer(map, lineStyle)
         layer.addPoints(path.map { GeoPoint(it.lat, it.lon) })
         return@mapNotNull layer
-    } }
+    } }*/ // TODO: what the hell was this
 
     // Everything related to location permissions and gps updates and whatnot
     private val locationPermissionRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { updateLocation(force=true, goto=true) }
@@ -384,11 +384,11 @@ open class MapActivity : EchtzeytForegroundActivity(), LocationListener, UpdateL
         layers.add(BuildingLayer(map, tileLayer, 15, ceil(zoomMax).toInt(), false, false)) // 3D buildings
         layers.add(LabelLayer(map, tileLayer)) // Labels
 
-        if (willPathsBeVisible) { connectionPaths?.let {
+        /*if (willPathsBeVisible) { connectionPaths?.let {
             if (it.isEmpty()) { return@let }
             connectionLayer.layers.addAll(it)
             layers.add(connectionLayer)
-        } }
+        } }*/
 
         layers.add(layerLocation)
 
@@ -611,7 +611,7 @@ open class MapActivity : EchtzeytForegroundActivity(), LocationListener, UpdateL
         val height = 2 * locationArea.latitudeSpan
         val area = LocationAreaRect(center, width, height)
         val pois: List<POI>
-        try { pois = transportLocateStationAPI.locatePOIs(LocatePOIRequestImpl(location=area)).pois } catch (_: Exception) { return }
+        try { pois = transportLocateStationAPI.locatePOIs(LocatePOIRequestImpl(location=area)).pois } catch (e: Exception) { println(e); return }
 
         nextLocateUpdate = -1L
 

@@ -19,7 +19,7 @@ val compileMapPluginDependencies = project.configurations.create("compileMapPlug
 dependencies {
     compileMapPluginDependencies("org.openstreetmap.osmosis:osmosis-core:0.49.2")
     compileMapDependencies("org.openstreetmap.osmosis:osmosis-xml:0.49.2")
-    compileMapDependencies("org.mapsforge:mapsforge-map-writer:0.23.0:jar-with-dependencies")
+    compileMapDependencies("org.mapsforge:mapsforge-map-writer:0.25.0:jar-with-dependencies")
 }
 
 val compileMapPluginSource = sourceSets.create("osmosisMapPlugin") {
@@ -144,9 +144,9 @@ abstract class TaskCompileMap : JavaExec() {
         val fileOut = fileOut.asFile.get()
         fileOut.ensureParentDirsCreated()
 
-        args("--read-xml", "file=\"${fileOsm.asFile.get().absolutePath}\"")
+        args("--read-xml", "file=${fileOsm.asFile.get().absolutePath}")
         args("--map-complete")
-        args("--mapfile-writer", "file=\"${fileOut.absolutePath}\"", "tag-conf-file=\"${fileTagMapping.asFile.get().absolutePath}\"", "tag-values=true", "simplification-factor=5")
+        args("--mapfile-writer", "file=${fileOut.absolutePath}", "tag-conf-file=${fileTagMapping.asFile.get().absolutePath}", "tag-values=true", "simplification-factor=5")
         super.exec()
     }
 
