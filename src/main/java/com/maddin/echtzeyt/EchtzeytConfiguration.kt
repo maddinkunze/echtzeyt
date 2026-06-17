@@ -72,13 +72,13 @@ class EchtzeytConfiguration {
     var mapsStationAPI: LocatePOIAPI? = null
     var mapsSupport = true
     var mapsSupportLocateStations = true
-    var mapsSettingsFragment by LazyMutable { if (mapsSupport) MapSettingsFragment::class.java else null }
+    var mapsSettingsFragment = null //by LazyMutable { if (mapsSupport) MapSettingsFragment::class.java else null }
 
     var tripsStationAPI: SearchPOIAPI? = null
     var tripsTripSearchAPI: TripSearchAPI? = null
     var tripSupport = false
-    var tripFragment by LazyMutable { if (tripSupport) TripsFragment::class.java else null }
-    var tripSettingsFragment by LazyMutable { if (tripSupport) TripSettingsFragment::class.java else null }
+    var tripFragment = null //by LazyMutable { if (tripSupport) TripsFragment::class.java else null }
+    var tripSettingsFragment = null //by LazyMutable { if (tripSupport) TripSettingsFragment::class.java else null }
     var mapsSupportShowTrip = true
 
     var pullupStationAPI: POIAPI? = null
@@ -211,16 +211,26 @@ class EchtzeytConfiguration {
         mPreferences.edit { putBoolean(prefRealtimeSaveStation, shouldSave) }
     }
 
-    fun getLastRealtimePOI(): SafePOI {
+    /*fun getLastRealtimePOI(): SafePOI {
         if (!shouldSaveLastRealtimeStation()) { return SafePOI(null, null) }
         val search = mPreferences.getString(prefRealtimeLastStation, null)
         val poi = null
         return SafePOI(search, poi)
+    }*/
+
+    fun getLastRealtimeStationName(): String? {
+        if (!shouldSaveLastRealtimeStation()) { return null }
+        return mPreferences.getString(prefRealtimeLastStation, null)
     }
 
-    fun setCurrentRealtimePOI(safePOI: SafePOI) {
+    /*fun setCurrentRealtimePOI(safePOI: SafePOI) {
         if (!shouldSaveLastRealtimeStation()) { return }
         mPreferences.edit { putString(prefRealtimeLastStation, safePOI.poi?.name ?: "") }
+    }*/
+
+    fun setCurrentRealtimeStationName(station: String?) {
+        if (!shouldSaveLastRealtimeStation()) { return }
+        mPreferences.edit { putString(prefRealtimeLastStation, station ?: "") }
     }
 
     fun useIconsInRealtimeView(): Boolean {

@@ -29,7 +29,6 @@ import com.maddin.echtzeyt.components.POISearchbar
 import com.maddin.echtzeyt.fragments.EchtzeytPullupFragment
 import com.maddin.echtzeyt.randomcode.ClassifiedException
 import com.maddin.echtzeyt.randomcode.LazyView
-import com.maddin.echtzeyt.randomcode.SafePOI
 import com.maddin.transportapi.components.POI
 import com.maddin.transportapi.endpoints.RealtimeAPI
 import com.maddin.transportapi.components.RealtimeConnection
@@ -47,6 +46,7 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
     private val edtSearch: POISearchbar by LazyView(R.id.edtSearch)
     private val btnMap: ImageButton by LazyView(R.id.btnMap)
     private val btnInfo: ImageButton by LazyView(R.id.btnInfo)
+    private val btnBookmark: ImageButton by LazyView(R.id.btnLike)
     private val btnBookmarks: ImageButton by LazyView(R.id.btnBookmarks)
     private val layoutBookmarks: View by LazyView(R.id.layoutBookmarks)
     private val btnDeparture: DropdownButton by LazyView(R.id.btnDeparture)
@@ -101,10 +101,8 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
     }
     private fun initSettings() {
         // Save last station?
-        val lastPOI = ECHTZEYT_CONFIGURATION.getLastRealtimePOI()
-        lastPOI.poi?.let {
-            edtSearch.currentPOI = it
-        } ?: lastPOI.search?.let {
+        val lastPOI = ECHTZEYT_CONFIGURATION.getLastRealtimeStationName()
+        lastPOI?.let {
             edtSearch.setText(it)
         }
     }
@@ -132,13 +130,16 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
         }
 
         // Open map (for selecting a station) when the map button is clicked
-        btnMap.setOnClickListener { openStationMap() }
+        //btnMap.setOnClickListener { openStationMap() }
+
+        // Hotfix the like button in
+        btnBookmark.setOnClickListener { toggleBookmark() }
 
         // Toggle the bookmarks/favorites menu when clicking the bookmarks button
         btnBookmarks.setOnClickListener { toggleBookmarks() }
 
         // Toggle the station info pullup when the info button is pressed
-        btnInfo.setOnClickListener { toggleStationPullup() }
+        //btnInfo.setOnClickListener { toggleStationPullup() }
 
         // When a new favorite station was added, update the bookmarks view
         ECHTZEYT_CONFIGURATION.onFavoriteStationsChangedListeners.add { updateBookmarks() }
@@ -360,6 +361,23 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
             .show()
     }
 
+    // TODO: this was hotfixed in for a "quick" release, should be removed once everything is cleaned up (should be handled by the station pullup)
+
+    private fun toggleBookmark() {
+        edtSearch.currentPOI?.let { ECHTZEYT_CONFIGURATION.toggleFavoritePOI(it) }
+        updateBookmarkResource()
+    }
+
+    private fun updateBookmarkResource() {
+        btnBookmark.setImageResource(if (isCurrentStationInFavorites()) R.drawable.ic_star_filled else R.drawable.ic_star)
+    }
+
+    private fun isCurrentStationInFavorites() : Boolean {
+        return edtSearch.currentPOI?.let { ECHTZEYT_CONFIGURATION.isFavoritePOI(it) } ?: false
+    }
+
+    // --- end of hotfix ---
+
     private fun toggleBookmarks() { toggleBookmarks(false) }
     private fun toggleBookmarks(forceClose: Boolean) {
         val duration = 150L
@@ -432,8 +450,10 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
         if (updatePullup) { poi?.let { pullupStation.setPOI(it) } }
         if (updateConnections) { updateConnections() }
 
+        updateBookmarkResource()
+
         val search = edtSearch.getText().toString()
-        ECHTZEYT_CONFIGURATION.setCurrentRealtimePOI(SafePOI(search, poi))
+        ECHTZEYT_CONFIGURATION.setCurrentRealtimeStationName(search)
     }
 
     private fun commitToStation(stationName: String) {

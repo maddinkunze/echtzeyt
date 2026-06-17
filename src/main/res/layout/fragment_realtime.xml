@@ -21,10 +21,18 @@
         app:layout_constraintTop_toTopOf="parent" >
 
         <ImageButton
+            android:id="@+id/btnLike"
+            style="@style/Theme.Echtzeyt.Button.Image"
+            android:contentDescription="@string/btnLikeDescription"
+            app:srcCompat="@drawable/ic_star"
+            tools:ignore="TouchTargetSizeCheck" />
+
+        <ImageButton
             android:id="@+id/btnMap"
             style="@style/Theme.Echtzeyt.Button.Image"
             android:contentDescription="@string/btnSearchOnMapDescription"
             app:srcCompat="@drawable/ic_map"
+            android:visibility="gone"
             tools:ignore="TouchTargetSizeCheck" />
 
         <ImageButton
@@ -32,6 +40,7 @@
             style="@style/Theme.Echtzeyt.Button.Image"
             android:contentDescription="@string/btnInfoDescription"
             app:srcCompat="@drawable/ic_info"
+            android:visibility="gone"
             tools:ignore="TouchTargetSizeCheck" />
 
     </com.maddin.echtzeyt.components.POISearchbar>

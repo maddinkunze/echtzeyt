@@ -176,18 +176,18 @@ val taskPackageOsmosisPlugin = task<Jar>("packageOsmosisMapCompletePlugin") {
     archiveFileName = "mapcomplete.jar"
 }
 
-val taskCompileMap = task<TaskCompileMap>("compileMap") {
+/*val taskCompileMap = task<TaskCompileMap>("compileMap") {
     classpath(taskPackageOsmosisPlugin.archiveFile, compileMapDependencies)
     fileOsm = taskDownloadRawMap.fileOut
     fileTagMapping = osmosisPluginSourceDir.dir("res").file("tag-mapping.xml")
     registerRunPreBuild()
-}
+}*/
 
 
 // Compile echtzeyt library
 
 android {
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 21
@@ -196,8 +196,8 @@ android {
             useSupportLibrary = true
         }
         val versionName = "1.3.0"
-        resValue("raw", "fileMapRaw", taskCompileMap.resFileOut)
-        resValue("string", "fileMapExtracted", taskCompileMap.nameFileOut)
+        //resValue("raw", "fileMapRaw", taskCompileMap.resFileOut)
+        //resValue("string", "fileMapExtracted", taskCompileMap.nameFileOut)
         resValue("string", "_libraryEchtzeytVersion", versionName)
     }
 
