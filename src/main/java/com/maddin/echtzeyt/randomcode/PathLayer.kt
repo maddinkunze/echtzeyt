@@ -1,5 +1,6 @@
 package com.maddin.echtzeyt.randomcode
 
+/*
 import org.oscim.backend.GLAdapter.gl
 import org.oscim.layers.Layer
 import org.oscim.renderer.GLViewport
@@ -28,4 +29,4 @@ class PathRenderer : LayerRenderer() {
 
 }
 
-class Pa
+class Pa*/

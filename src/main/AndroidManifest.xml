@@ -27,9 +27,9 @@
         <activity
             android:name=".activities.SettingsActivity"
             android:exported="false" />
-        <activity
+        <!--activity
             android:name=".activities.MapActivity"
-            android:exported="false" />
+            android:exported="false" /-->
 
         <receiver
             android:label="@string/widgetName"

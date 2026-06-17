@@ -41,18 +41,18 @@ import com.maddin.echtzeyt.components.StationPullup
 import com.maddin.echtzeyt.components.createShadowBitmap
 import com.maddin.echtzeyt.components.getShadowColors
 import com.maddin.echtzeyt.randomcode.ActivityResultSerializable
-import com.maddin.echtzeyt.randomcode.BaseInstanceData
+//import com.maddin.echtzeyt.randomcode.BaseInstanceData
 import com.maddin.echtzeyt.randomcode.BezierAnimator
 import com.maddin.echtzeyt.randomcode.BezierAnimator2D
-import com.maddin.echtzeyt.randomcode.ImageModel
-import com.maddin.echtzeyt.randomcode.InstanceData
+//import com.maddin.echtzeyt.randomcode.ImageModel
+//import com.maddin.echtzeyt.randomcode.InstanceData
 import com.maddin.echtzeyt.randomcode.LazyMutable
 import com.maddin.echtzeyt.randomcode.LazyView
-import com.maddin.echtzeyt.randomcode.MarkerModel
-import com.maddin.echtzeyt.randomcode.ModelInstanceLayer
-import com.maddin.echtzeyt.randomcode.ModelLayer
-import com.maddin.echtzeyt.randomcode.ModelSetupLayer
-import com.maddin.echtzeyt.randomcode.OnModelClickListener
+//import com.maddin.echtzeyt.randomcode.MarkerModel
+//import com.maddin.echtzeyt.randomcode.ModelInstanceLayer
+//import com.maddin.echtzeyt.randomcode.ModelLayer
+//import com.maddin.echtzeyt.randomcode.ModelSetupLayer
+//import com.maddin.echtzeyt.randomcode.OnModelClickListener
 import com.maddin.echtzeyt.randomcode.unpackResourceIntoCache
 import com.maddin.transportapi.components.LocationAreaRect
 import com.maddin.transportapi.components.LocationLatLon
@@ -61,7 +61,7 @@ import com.maddin.transportapi.components.POI
 import com.maddin.transportapi.components.Trip
 import com.maddin.transportapi.endpoints.LocatePOIRequestImpl
 import com.maddin.transportapi.utils.sameAs
-import org.oscim.android.MapView
+/*import org.oscim.android.MapView
 import org.oscim.backend.canvas.Paint
 import org.oscim.core.BoundingBox
 import org.oscim.core.GeoPoint
@@ -75,7 +75,7 @@ import org.oscim.layers.tile.vector.labeling.LabelLayer
 import org.oscim.map.Map.UpdateListener
 import org.oscim.theme.StreamRenderTheme
 import org.oscim.theme.styles.LineStyle
-import org.oscim.tiling.source.mapfile.MapFileTileSource
+import org.oscim.tiling.source.mapfile.MapFileTileSource*/
 import kotlin.concurrent.thread
 import kotlin.math.absoluteValue
 import kotlin.math.ceil
@@ -128,8 +128,8 @@ class MapContractShowTrip :  ActivityResultSerializable<Trip, Nothing>(ECHTZEYT_
 }
 
 @Suppress("MemberVisibilityCanBePrivate")
-open class MapActivity : EchtzeytForegroundActivity(), LocationListener, UpdateListener, OnModelClickListener {
-    private val mapView: MapView by LazyView(R.id.mapView)
+open class MapActivity : EchtzeytForegroundActivity(), LocationListener /*, UpdateListener, OnModelClickListener*/ {
+    /*private val mapView: MapView by LazyView(R.id.mapView)
     private val txtCopyright: TextView by LazyView(R.id.txtMapCopyright)
     private val btnBack: FloatingButton by LazyView(R.id.btnMapBack)
     private val btnLocate: FloatingButton by LazyView(R.id.btnMapLocate)
@@ -942,5 +942,10 @@ open class MapActivity : EchtzeytForegroundActivity(), LocationListener, UpdateL
     //          in the status bar have a better contrast -> use dark status bar = use white text)
     // the map activity needs a light status bar in light mode (-> dark text)
     // and a dark status bar in dark mode (-> light text, as all other activities)
-    override val useDarkStatusBarInLightMode = false
+    override val useDarkStatusBarInLightMode = false*/
+    override fun updateWindowNavigationInsets() {}
+
+    override fun updateWindowStatusInsets() {}
+
+    override fun onLocationChanged(p0: Location) {}
 }

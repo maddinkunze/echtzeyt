@@ -1,5 +1,5 @@
 package com.maddin.echtzeyt.randomcode
-
+/*
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import android.opengl.GLUtils
@@ -1174,4 +1174,4 @@ class PathModel(val points: Collection<GeoPoint>, val width: Double, val color: 
             }
         """.trimIndent()
     }
-}
+}*/
