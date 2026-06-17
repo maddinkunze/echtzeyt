@@ -144,9 +144,9 @@ abstract class TaskCompileMap : JavaExec() {
         val fileOut = fileOut.asFile.get()
         fileOut.ensureParentDirsCreated()
 
-        args("--read-xml", "file=\"${fileOsm.asFile.get().absolutePath}\"")
+        args("--read-xml", "file=${fileOsm.asFile.get().absolutePath}")
         args("--map-complete")
-        args("--mapfile-writer", "file=\"${fileOut.absolutePath}\"", "tag-conf-file=\"${fileTagMapping.asFile.get().absolutePath}\"", "tag-values=true", "simplification-factor=5")
+        args("--mapfile-writer", "file=${fileOut.absolutePath}", "tag-conf-file=${fileTagMapping.asFile.get().absolutePath}", "tag-values=true", "simplification-factor=5")
         super.exec()
     }
 
