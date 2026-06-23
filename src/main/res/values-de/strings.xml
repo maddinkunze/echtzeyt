@@ -118,7 +118,6 @@
     <string name="licenseSelf">Die App selber ist unter der GPLv3 veröffentlicht.</string>
     <string name="licenseLibrariesTitle">Die folgenden Bibliotheken werden aktuell genutzt:</string>
     <string name="licenseLibraries"><ul>
-        <li><a href="https://github.com/mapsforge/vtm">VTM</a> by Mapsforge (gelockerte LGPLv3)</li>\n
         <li><a href="https://github.com/material-components/material-components-android">Material Components</a> von Google (Apache License 2.0)</li>\n
         <li><a href="https://github.com/maddinkunze/transportapi">TransportAPI</a> von Martin Kunze (MIT Lizenz)</li>
     </ul></string>

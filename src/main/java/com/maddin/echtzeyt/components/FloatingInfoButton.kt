@@ -15,7 +15,7 @@ class FloatingInfoButton(context: Context, private val attrs: AttributeSet?, pri
     constructor(context: Context, attrs: AttributeSet?) : this(context, attrs, 0)
     constructor(context: Context) : this(context, null)
 
-    override val mShadow by lazy { DropShadow(context, attrs, defStyleAttr) }
+    override val mShadow = DropShadow(context, null, defStyleAttr)
     override var mShadowAttached = false
 
     override var mShadowSize = 0

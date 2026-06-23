@@ -195,7 +195,7 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-        val versionName = "1.3.0"
+        val versionName = "1.3.0-ce-hotfix"
         //resValue("raw", "fileMapRaw", taskCompileMap.resFileOut)
         //resValue("string", "fileMapExtracted", taskCompileMap.nameFileOut)
         resValue("string", "_libraryEchtzeytVersion", versionName)

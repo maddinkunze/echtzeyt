@@ -64,6 +64,7 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
 
     // Bookmark variables
     private var bookmarksOpened = false
+    private var bookmarksValid = false
     private var pullupStationOpened = false
 
     protected val transportRealtimeAPI by lazy { ECHTZEYT_CONFIGURATION.realtimeRealtimeAPI!! }
@@ -382,7 +383,7 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
     private fun toggleBookmarks(forceClose: Boolean) {
         val duration = 150L
         if (forceClose || bookmarksOpened) {
-            ViewCompat.animate(layoutBookmarks).alpha(0f).translationY(20f).setDuration(duration).withEndAction {
+            layoutBookmarks.animate().alpha(0f).translationY(20f).setDuration(duration).withEndAction {
                 if (bookmarksOpened) { return@withEndAction }
                 layoutBookmarks.visibility = View.GONE
             }.start()
@@ -391,6 +392,7 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
             layoutBookmarks.visibility = View.VISIBLE
             layoutBookmarks.animate().alpha(1f).translationY(0f).setInterpolator(FastOutSlowInInterpolator()).setDuration(duration).start()
             bookmarksOpened = true
+            if (!bookmarksValid) { updateBookmarks() }
         }
     }
 
@@ -398,6 +400,7 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
     private val txtBookmarksEmpty: TextView by LazyView(R.id.bookmarksEmpty)
     @SuppressLint("SetTextI18n")
     private fun updateBookmarks() {
+        bookmarksValid = false
         val itemsScroll = layoutBookmarksItems.parent as View
         val savedStations = ECHTZEYT_CONFIGURATION.getFavoritePOIs()
 
@@ -411,9 +414,13 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
         txtBookmarksEmpty.visibility = View.GONE
         itemsScroll.visibility = View.VISIBLE
 
+        val inflater = (1..3).firstNotNullOfOrNull { try { layoutInflater } catch (e: Exception) { Thread.sleep(50); null } } ?: return
+
         var odd = false
         for (savedStation in savedStations) {
-            val itemButton = layoutInflater.inflate(R.layout.comp_button_bookmark, layoutBookmarksItems, false)
+            val itemButton = try {
+                inflater.inflate(R.layout.comp_button_bookmark, layoutBookmarksItems, false)
+            } catch (e: Exception) { continue }
             (itemButton as? TextView) ?: continue
 
             itemButton.text = savedStation
@@ -426,6 +433,7 @@ class RealtimeFragment : EchtzeytPullupFragment(R.layout.fragment_realtime) {
         }
 
         itemsScroll.invalidate()
+        bookmarksValid = true
     }
 
     private fun toggleStationPullup(forceClose: Boolean = false) {

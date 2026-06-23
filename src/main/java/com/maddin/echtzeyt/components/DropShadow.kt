@@ -185,14 +185,19 @@ class DropShadow : View {
     private var mInitialized = false
 
     private fun getAttributes(attrs: AttributeSet?=null, defStyleAttr: Int=0, defStyleRes: Int=0) {
-        val styledAttr = context.theme.obtainStyledAttributes(attrs, R.styleable.DropShadow, defStyleAttr, defStyleRes)
         try {
-            mShadowSize = styledAttr.getDimensionPixelSize(R.styleable.DropShadow_shadowSize, mShadowSize)
-            mRadiusOriginal = styledAttr.getDimensionPixelSize(R.styleable.DropShadow_radiusInner, mRadiusOriginal)
-            mColorStops = styledAttr.getShadowColors(R.styleable.DropShadow_shadowColors, R.styleable.DropShadow_shadowStops, resources) ?: mColorStops
-            mExtraOffsetBottom = styledAttr.getDimensionPixelSize(R.styleable.DropShadow_extraOffsetBottom, mExtraOffsetBottom)
-        } finally {
-            styledAttr.recycle()
+            val styledAttr = context.theme.obtainStyledAttributes(attrs, R.styleable.DropShadow, defStyleAttr, defStyleRes)
+            try {
+                mShadowSize = styledAttr.getDimensionPixelSize(R.styleable.DropShadow_shadowSize, mShadowSize)
+                mRadiusOriginal = styledAttr.getDimensionPixelSize(R.styleable.DropShadow_radiusInner, mRadiusOriginal)
+                mColorStops = styledAttr.getShadowColors(R.styleable.DropShadow_shadowColors, R.styleable.DropShadow_shadowStops, resources) ?: mColorStops
+                mExtraOffsetBottom = styledAttr.getDimensionPixelSize(R.styleable.DropShadow_extraOffsetBottom, mExtraOffsetBottom)
+            } finally {
+                styledAttr.recycle()
+            }
+        } catch (e: Exception) {
+            println("What the hell???")
+            e.printStackTrace()
         }
         mBitmapShadow = null
     }
